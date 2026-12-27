@@ -628,6 +628,14 @@ function sendEmail(event){
 }
 
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeIntroVideo();});
+
+// Open the resume viewer and floating video directly with ?watch=intro
+window.addEventListener('load', () => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('watch') === 'intro') {
+    openIntroVideo();
+  }
+});
 </script>
 </body>
 </html>
