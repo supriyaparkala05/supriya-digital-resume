@@ -94,19 +94,26 @@ img,video{max-width:100%}
 }
 .hero-scroll span{margin-left:8px;font-size:16px}
 
-/* Dedicated Watch Intro video modal */
-.intro-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(10,12,18,.82);backdrop-filter:blur(7px)}
-.intro-modal.open{display:flex}
-.intro-modal-card{position:relative;width:min(920px,100%);background:#11151e;color:white;border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 90px #0008}
-.intro-modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px}
-.intro-modal-title{font:800 13px Manrope,sans-serif;letter-spacing:.04em}
-.intro-modal-close{width:36px;height:36px;border:1px solid #ffffff45;border-radius:50%;background:transparent;color:white;font-size:22px;line-height:1}
-.intro-modal-close:hover{background:#ffffff18}
-.intro-modal video{display:block;width:100%;max-height:72vh;background:#050505;object-fit:contain}
-.intro-modal-caption{padding:12px 20px 17px;color:#c6c8ce;font-size:12px;line-height:1.6}
+/* Watch Intro: resume viewer with floating video player */
+.intro-modal{position:fixed;inset:0;z-index:1000;display:none;background:#f5f6f8;color:#17191d;overflow:auto}
+.intro-modal.open{display:block}
+.resume-viewer-bar{position:sticky;top:0;z-index:5;min-height:62px;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,.96);border-bottom:1px solid #e5e7eb;box-shadow:0 2px 10px #1018280d}
+.resume-viewer-brand{font:800 13px Manrope,sans-serif;letter-spacing:.04em}
+.resume-viewer-actions{display:flex;align-items:center;gap:10px}
+.resume-viewer-download,.resume-viewer-close{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 15px;border:1px solid #d7dbe2;border-radius:22px;background:#fff;color:#20242b;font-size:11px;font-weight:800}
+.resume-viewer-close{width:38px;padding:0;font-size:21px}
+.resume-viewer-download:hover,.resume-viewer-close:hover{border-color:var(--red);color:var(--red)}
+.resume-viewer-stage{width:min(1180px,calc(100% - 36px));min-height:calc(100vh - 62px);margin:24px auto 60px;padding:18px;background:#fff;border:1px solid #e7e9ed;border-radius:18px;box-shadow:0 12px 40px #1018280c}
+.resume-viewer-pdf{display:block;width:100%;height:calc(100vh - 130px);min-height:760px;border:0;background:#fff}
+.floating-intro-player{position:fixed;z-index:8;top:82px;right:max(22px,calc((100vw - 1450px)/2));width:min(390px,calc(100vw - 28px));overflow:hidden;background:#111827;color:white;border:1px solid #ffffff28;border-radius:17px;box-shadow:0 16px 45px #10182838}
+.floating-intro-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;font:700 12px Manrope,sans-serif}
+.floating-intro-head button{width:28px;height:28px;border:0;border-radius:50%;background:#ffffff1b;color:#fff;font-size:19px}
+.floating-intro-player video{display:block;width:100%;aspect-ratio:16/9;max-height:230px;background:#080a0e;object-fit:contain}
+.floating-intro-note{padding:9px 14px 12px;color:#c9d0dc;font-size:10px;line-height:1.5}
 .watch-intro-inline{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:10px 13px;border:1px solid #d8d5d0;background:#f7f6f3;color:#292b30;font-size:10px;font-weight:800}
 .watch-intro-inline:hover{border-color:var(--red);color:var(--red)}
-@media(max-width:600px){.intro-modal{padding:12px}.intro-modal-head{padding:13px 14px}.intro-modal-caption{padding:10px 14px 14px}}
+@media(max-width:700px){.resume-viewer-bar{padding:9px 12px}.resume-viewer-brand{font-size:11px}.resume-viewer-stage{width:calc(100% - 16px);margin:12px auto;padding:6px;border-radius:10px}.resume-viewer-pdf{height:calc(100vh - 110px);min-height:650px}.floating-intro-player{top:auto;bottom:14px;right:10px;width:min(245px,calc(100vw - 20px));border-radius:12px}.floating-intro-head{padding:8px 11px;font-size:10px}.floating-intro-player video{max-height:140px}.floating-intro-note{display:none}}
+@media(max-width:430px){.resume-viewer-brand{max-width:125px}.resume-viewer-download{font-size:10px;padding:0 10px}.floating-intro-player{width:210px}}
 
 /* Main sections */
 .wrap{max-width:var(--max);margin:auto;padding-left:28px;padding-right:28px}
@@ -429,12 +436,22 @@ img,video{max-width:100%}
 
 <footer class="footer">© 2026 SUPRIYA PARKALA · DATA ENGINEER · BUILT WITH CARE</footer>
 
-<section class="intro-modal" id="introModal" role="dialog" aria-modal="true" aria-labelledby="introModalTitle" onclick="if(event.target===this)closeIntroVideo()">
-  <div class="intro-modal-card">
-    <div class="intro-modal-head"><div class="intro-modal-title" id="introModalTitle">VIDEO INTRODUCTION · SUPRIYA PARKALA</div><button class="intro-modal-close" type="button" aria-label="Close video" onclick="closeIntroVideo()">×</button></div>
-    <video id="introModalVideo" controls playsinline preload="metadata"><source src="Supriya%20Portfolio.mp4" type="video/mp4">Your browser does not support HTML5 video.</video>
-    <div class="intro-modal-caption">A short introduction to Supriya's data engineering experience and technical background.</div>
+<section class="intro-modal" id="introModal" role="dialog" aria-modal="true" aria-label="Supriya Parkala resume and video introduction">
+  <div class="resume-viewer-bar">
+    <div class="resume-viewer-brand">SUPRIYA PARKALA · RESUME</div>
+    <div class="resume-viewer-actions">
+      <a class="resume-viewer-download" href="Supriya_Parkala_Resume.pdf" download>↓ DOWNLOAD RESUME</a>
+      <button class="resume-viewer-close" type="button" aria-label="Close resume viewer" onclick="closeIntroVideo()">×</button>
+    </div>
   </div>
+  <div class="resume-viewer-stage">
+    <iframe class="resume-viewer-pdf" id="resumeViewerPdf" src="Supriya_Parkala_Resume.pdf#toolbar=1&navpanes=0&view=FitH" title="Supriya Parkala resume"></iframe>
+  </div>
+  <aside class="floating-intro-player" aria-label="Supriya video introduction">
+    <div class="floating-intro-head"><span>▷ &nbsp;VIDEO INTRODUCTION</span><button type="button" aria-label="Close video player" onclick="closeFloatingIntro()">×</button></div>
+    <video id="introModalVideo" controls playsinline preload="metadata"><source src="Supriya%20Portfolio.mp4" type="video/mp4">Your browser does not support HTML5 video.</video>
+    <div class="floating-intro-note">Watch Supriya's introduction while viewing her resume.</div>
+  </aside>
 </section>
 
 <aside class="companion" aria-label="Supriya portfolio assistant">
@@ -470,15 +487,27 @@ function openIntroVideo(){
   document.body.style.overflow='hidden';
   video.currentTime=0;
   video.play().catch(()=>{});
-  modal.querySelector('.intro-modal-close')?.focus();
+}
+
+function closeFloatingIntro(){
+  const video=document.getElementById('introModalVideo');
+  if(!video)return;
+  video.pause();
+  video.currentTime=0;
+  const player=document.querySelector('.floating-intro-player');
+  if(player)player.style.display='none';
 }
 
 function closeIntroVideo(){
   const modal=document.getElementById('introModal');
   const video=document.getElementById('introModalVideo');
   if(!modal||!video)return;
-  video.pause(); video.currentTime=0;
-  modal.classList.remove('open'); document.body.style.overflow='';
+  video.pause();
+  video.currentTime=0;
+  const player=document.querySelector('.floating-intro-player');
+  if(player)player.style.display='';
+  modal.classList.remove('open');
+  document.body.style.overflow='';
 }
 
 function showTab(tab,button){
