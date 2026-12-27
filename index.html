@@ -194,12 +194,12 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px;border-t
 </div>
 <div class="assistant-body" id="assistantContent">
 Meet Supriya through her video introduction.
-<video class="intro-video" id="introVideo" controls playsinline preload="metadata">
+<video class="intro-video" id="introVideo" autoplay muted loop controls playsinline preload="auto">
 <source src="Supriya%20Portfolio.mp4" type="video/mp4">
 Your browser does not support HTML5 video. Please use a modern browser to watch the introduction.
 </video>
-<button class="mute-button" type="button" onclick="toggleVideoMute()">Mute / Unmute</button>
-<p class="video-note">Press play to watch Supriya's introduction. Use the video controls to pause or adjust the volume.</p>
+<button class="mute-button" type="button" onclick="toggleVideoMute()">🔊 Turn Sound On</button>
+<p class="video-note">The video plays automatically and repeats. Turn sound on whenever you like.</p>
 </div>
 </div>
 
@@ -207,12 +207,14 @@ Your browser does not support HTML5 video. Please use a modern browser to watch 
 function renderIntroVideo(){
  const content=document.getElementById("assistantContent");
  content.innerHTML=`Meet Supriya through her video introduction.
- <video class="intro-video" id="introVideo" controls playsinline preload="metadata">
+ <video class="intro-video" id="introVideo" autoplay muted loop controls playsinline preload="auto">
    <source src="Supriya%20Portfolio.mp4" type="video/mp4">
    Your browser does not support HTML5 video.
  </video>
- <button class="mute-button" type="button" onclick="toggleVideoMute()">Mute / Unmute</button>
- <p class="video-note">Press play to watch Supriya's introduction. Use the video controls to pause or adjust the volume.</p>`;
+ <button class="mute-button" type="button" onclick="toggleVideoMute()">🔊 Turn Sound On</button>
+ <p class="video-note">The video plays automatically and repeats. Turn sound on whenever you like.</p>`;
+ const video=document.getElementById("introVideo");
+ if(video){video.muted=true;video.loop=true;video.play().catch(()=>{});}
 }
 function openIntroVideo(){
  const introTab=document.querySelector('.assistant-tabs button');
@@ -224,7 +226,9 @@ function toggleVideoMute(){
  if(!video)return;
  video.muted=!video.muted;
  const button=document.querySelector('#assistantContent .mute-button');
- if(button)button.textContent=video.muted?'Unmute video':'Mute video';
+ if(button)button.textContent=video.muted?'🔊 Turn Sound On':'🔇 Mute Video';
+ if(!video.paused) return;
+ video.play().catch(()=>{});
 }
 function showTab(tab,button){
  document.querySelectorAll('.assistant-tabs button').forEach(b=>b.classList.remove('active'));
@@ -234,6 +238,10 @@ function showTab(tab,button){
  if(tab==='talk')content.innerHTML='Hello! I can help you explore Supriya’s experience, skills, and education. Choose a topic:<br><button onclick="answerQuestion(1)">Technical skills</button> <button onclick="answerQuestion(2)">Work experience</button>';
  if(tab==='resume')content.innerHTML='Want to connect or request Supriya’s resume?<br><a href="mailto:supriyaparkala05@gmail.com?subject=Resume%20Request">Request resume by email ↗</a>';
 }
+window.addEventListener("load",function(){
+ const video=document.getElementById("introVideo");
+ if(video){video.muted=true;video.loop=true;video.play().catch(()=>{});}
+});
 function answerQuestion(n){
  const content=document.getElementById('assistantContent');
  if(n===1)content.textContent='Supriya works with Python, SQL, PySpark, BigQuery, Dataflow, Pub/Sub, Dataproc, AWS Glue, S3, Redshift, Airflow, and dbt.';
