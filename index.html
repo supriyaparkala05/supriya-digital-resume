@@ -99,6 +99,8 @@ img,video{max-width:100%}
 .intro-modal.open{display:block}
 .resume-viewer-bar{position:sticky;top:0;z-index:5;min-height:62px;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,.96);border-bottom:1px solid #e5e7eb;box-shadow:0 2px 10px #1018280d}
 .resume-viewer-brand{font:800 13px Manrope,sans-serif;letter-spacing:.04em}
+.resume-viewer-watch{border:1px solid #d8dbe2;background:#fff;color:#17191d;border-radius:999px;padding:10px 15px;font-size:11px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.resume-viewer-watch:hover{background:#f1f3f6}
 .resume-viewer-actions{display:flex;align-items:center;gap:10px}
 .resume-viewer-download,.resume-viewer-close{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 15px;border:1px solid #d7dbe2;border-radius:22px;background:#fff;color:#20242b;font-size:11px;font-weight:800}
 .resume-viewer-close{width:38px;padding:0;font-size:21px}
@@ -440,6 +442,7 @@ img,video{max-width:100%}
   <div class="resume-viewer-bar">
     <div class="resume-viewer-brand">SUPRIYA PARKALA · RESUME</div>
     <div class="resume-viewer-actions">
+      <button class="resume-viewer-watch" type="button" onclick="replayIntroVideo()" aria-label="Play video introduction">▷ WATCH INTRO</button>
       <a class="resume-viewer-download" href="Supriya_Parkala_Resume.pdf" download>↓ DOWNLOAD RESUME</a>
       <button class="resume-viewer-close" type="button" aria-label="Close resume viewer" onclick="closeIntroVideo()">×</button>
     </div>
@@ -487,6 +490,13 @@ function openIntroVideo(){
   document.body.style.overflow='hidden';
   video.currentTime=0;
   video.play().catch(()=>{});
+}
+
+function replayIntroVideo(){
+  const player=document.querySelector('.floating-intro-player');
+  const video=document.getElementById('introModalVideo');
+  if(player)player.style.display='';
+  if(video){video.currentTime=0;video.play().catch(()=>{});}
 }
 
 function closeFloatingIntro(){
