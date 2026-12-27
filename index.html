@@ -94,6 +94,20 @@ img,video{max-width:100%}
 }
 .hero-scroll span{margin-left:8px;font-size:16px}
 
+/* Dedicated Watch Intro video modal */
+.intro-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(10,12,18,.82);backdrop-filter:blur(7px)}
+.intro-modal.open{display:flex}
+.intro-modal-card{position:relative;width:min(920px,100%);background:#11151e;color:white;border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 90px #0008}
+.intro-modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px}
+.intro-modal-title{font:800 13px Manrope,sans-serif;letter-spacing:.04em}
+.intro-modal-close{width:36px;height:36px;border:1px solid #ffffff45;border-radius:50%;background:transparent;color:white;font-size:22px;line-height:1}
+.intro-modal-close:hover{background:#ffffff18}
+.intro-modal video{display:block;width:100%;max-height:72vh;background:#050505;object-fit:contain}
+.intro-modal-caption{padding:12px 20px 17px;color:#c6c8ce;font-size:12px;line-height:1.6}
+.watch-intro-inline{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:10px 13px;border:1px solid #d8d5d0;background:#f7f6f3;color:#292b30;font-size:10px;font-weight:800}
+.watch-intro-inline:hover{border-color:var(--red);color:var(--red)}
+@media(max-width:600px){.intro-modal{padding:12px}.intro-modal-head{padding:13px 14px}.intro-modal-caption{padding:10px 14px 14px}}
+
 /* Main sections */
 .wrap{max-width:var(--max);margin:auto;padding-left:28px;padding-right:28px}
 .section{padding-top:82px;padding-bottom:86px;border-top:1px solid var(--line)}
@@ -271,6 +285,7 @@ img,video{max-width:100%}
       <p>Data Engineer with 3 years of experience building scalable ETL/ELT pipelines, cloud data platforms, and analytics-ready datasets across GCP and AWS.</p>
       <div class="hero-actions">
         <a class="hero-button hero-button-light" href="#projects">VIEW MY WORK</a>
+        <button class="hero-button hero-button-light" type="button" onclick="openIntroVideo()">▶ WATCH INTRO</button>
         <a class="hero-button hero-button-outline" href="mailto:supriyaparkala05@gmail.com?subject=Resume%20Request">REQUEST RESUME ↓</a>
       </div>
     </div>
@@ -414,6 +429,14 @@ img,video{max-width:100%}
 
 <footer class="footer">© 2026 SUPRIYA PARKALA · DATA ENGINEER · BUILT WITH CARE</footer>
 
+<section class="intro-modal" id="introModal" role="dialog" aria-modal="true" aria-labelledby="introModalTitle" onclick="if(event.target===this)closeIntroVideo()">
+  <div class="intro-modal-card">
+    <div class="intro-modal-head"><div class="intro-modal-title" id="introModalTitle">VIDEO INTRODUCTION · SUPRIYA PARKALA</div><button class="intro-modal-close" type="button" aria-label="Close video" onclick="closeIntroVideo()">×</button></div>
+    <video id="introModalVideo" controls playsinline preload="metadata"><source src="Supriya%20Portfolio.mp4" type="video/mp4">Your browser does not support HTML5 video.</video>
+    <div class="intro-modal-caption">A short introduction to Supriya's data engineering experience and technical background.</div>
+  </div>
+</section>
+
 <aside class="companion" aria-label="Supriya portfolio assistant">
   <div class="companion-head">
     <div class="companion-title">SUPRIYA · PORTFOLIO GUIDE</div>
@@ -425,32 +448,37 @@ img,video{max-width:100%}
     <button onclick="showTab('resume',this)">RESUME</button>
   </div>
   <div class="companion-body" id="assistantContent">
-    Watch Supriya's introduction.
-    <video class="intro-video" id="introVideo" autoplay muted loop playsinline controls preload="auto">
-      <source src="Supriya%20Portfolio.mp4" type="video/mp4">
-      Your browser does not support HTML5 video.
-    </video>
-    <button class="sound-btn" type="button" onclick="toggleVideoMute()">🔊 Turn sound on</button>
-    <p class="companion-note">The introduction plays muted and loops automatically. Turn sound on whenever you like.</p>
+    <p>Want to get to know Supriya?</p>
+    <button class="watch-intro-inline" type="button" onclick="openIntroVideo()">▶ WATCH INTRO</button>
+    <p class="companion-note">Play the short video introduction here.</p>
   </div>
 </aside>
 
 <script>
 function renderIntro(){
   const content=document.getElementById('assistantContent');
-  content.innerHTML=`Watch Supriya's introduction.
-  <video class="intro-video" id="introVideo" autoplay muted loop playsinline controls preload="auto">
-    <source src="Supriya%20Portfolio.mp4" type="video/mp4">
-    Your browser does not support HTML5 video.
-  </video>
-  <button class="sound-btn" type="button" onclick="toggleVideoMute()">🔊 Turn sound on</button>
-  <p class="companion-note">The introduction plays muted and loops automatically. Turn sound on whenever you like.</p>`;
-  const video=document.getElementById('introVideo');
-  if(video){
-    video.muted=true;
-    video.loop=true;
-    video.play().catch(()=>{});
-  }
+  content.innerHTML=`<p>Want to get to know Supriya?</p>
+    <button class="watch-intro-inline" type="button" onclick="openIntroVideo()">▶ WATCH INTRO</button>
+    <p class="companion-note">Play the short video introduction here.</p>`;
+}
+
+function openIntroVideo(){
+  const modal=document.getElementById('introModal');
+  const video=document.getElementById('introModalVideo');
+  if(!modal||!video)return;
+  modal.classList.add('open');
+  document.body.style.overflow='hidden';
+  video.currentTime=0;
+  video.play().catch(()=>{});
+  modal.querySelector('.intro-modal-close')?.focus();
+}
+
+function closeIntroVideo(){
+  const modal=document.getElementById('introModal');
+  const video=document.getElementById('introModalVideo');
+  if(!modal||!video)return;
+  video.pause(); video.currentTime=0;
+  modal.classList.remove('open'); document.body.style.overflow='';
 }
 
 function showTab(tab,button){
@@ -549,15 +577,6 @@ function renderChat(){
     <p class="chat-hint">Portfolio FAQ assistant · Answers are based on the information on this page.</p>`;
 }
 
-function toggleVideoMute(){
-  const video=document.getElementById('introVideo');
-  if(!video)return;
-  video.muted=!video.muted;
-  const button=document.querySelector('.sound-btn');
-  if(button){
-    button.textContent=video.muted?'🔊 Turn sound on':'🔇 Mute video';
-  }
-}
 
 function sendEmail(event){
   event.preventDefault();
@@ -569,14 +588,7 @@ function sendEmail(event){
   window.location.href='mailto:supriyaparkala05@gmail.com?subject='+subject+'&body='+body;
 }
 
-window.addEventListener('load',()=>{
-  const video=document.getElementById('introVideo');
-  if(video){
-    video.muted=true;
-    video.loop=true;
-    video.play().catch(()=>{});
-  }
-});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeIntroVideo();});
 </script>
 </body>
 </html>
