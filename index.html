@@ -29,7 +29,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
-img{max-width:100%}
+img,video{max-width:100%}
 
 /* Navigation */
 .topbar{
@@ -52,7 +52,7 @@ img{max-width:100%}
 }
 .nav-cta:hover{background:white;color:#a62f28}
 
-/* Full-screen AI portrait hero */
+/* Full-screen video hero */
 .cinematic-hero{
   position:relative;isolation:isolate;min-height:100svh;
   height:min(900px,100svh);overflow:hidden;
@@ -248,7 +248,10 @@ img{max-width:100%}
 <main id="home">
 
 <section class="cinematic-hero" aria-label="Supriya Parkala introduction">
-  <img class="hero-art" src="supriya-ai-hero.png" alt="AI-styled illustration of Supriya Parkala in a white blazer against a red background">
+  <video class="hero-art" autoplay muted loop playsinline preload="auto">
+    <source src="Supriya%20Homepage%20Summary.mp4" type="video/mp4">
+    Your browser does not support the video.
+  </video>
   <div class="hero-shade"></div>
   <div class="hero-inner">
     <div class="hero-copy-block">
