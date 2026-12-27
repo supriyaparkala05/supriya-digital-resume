@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Let's Talk | Supriya Parkala</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: #f4f6fb;
+      color: #202638;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: white;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e8eaf0;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .brand span { color: #b83b42; }
+
+    header a {
+      color: #444b5d;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px 16px;
+    }
+
+    .chat-card {
+      width: 100%;
+      max-width: 760px;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 50px rgba(25, 35, 60, .09);
+      border: 1px solid #e9ebf1;
+    }
+
+    .chat-header {
+      background: #151b2d;
+      color: white;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #b83b42;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .chat-header h2 {
+      margin: 0 0 5px;
+      font-size: 18px;
+    }
+
+    .chat-header p {
+      margin: 0;
+      font-size: 12px;
+      color: #c8d0df;
+    }
+
+    .online {
+      color: #72e2a4;
+      margin-right: 5px;
+    }
+
+    .chat-body {
+      padding: 25px;
+    }
+
+    .welcome {
+      margin-bottom: 20px;
+      line-height: 1.7;
+      color: #4d5669;
+      font-size: 14px;
+    }
+
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 20px;
+    }
+
+    .suggestions button {
+      background: #f7f8fc;
+      color: #30394d;
+      border: 1px solid #e1e5ee;
+      border-radius: 20px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .suggestions button:hover {
+      border-color: #b83b42;
+      color: #b83b42;
+    }
+
+    #messages {
+      height: 300px;
+      overflow-y: auto;
+      border-top: 1px solid #edf0f5;
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .message {
+      max-width: 85%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    .bot {
+      align-self: flex-start;
+      background: #f0f2f8;
+      color: #30394d;
+      border-bottom-left-radius: 4px;
+    }
+
+    .user {
+      align-self: flex-end;
+      background: #b83b42;
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-input {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .chat-input input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid #dfe3ec;
+      border-radius: 10px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .chat-input input:focus {
+      border-color: #b83b42;
+    }
+
+    .chat-input button {
+      border: none;
+      background: #b83b42;
+      color: white;
+      border-radius: 10px;
+      padding: 0 22px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .chat-input button:hover {
+      background: #963139;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 12px;
+      color: #8991a1;
+    }
+
+    .footer a {
+      color: #b83b42;
+      text-decoration: none;
+    }
+
+    @media (max-width: 520px) {
+      .chat-body { padding: 17px; }
+      #messages { height: 280px; }
+      .suggestions button { font-size: 11px; }
+      .chat-input button { padding: 0 15px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">SUPRIYA <span>PARKALA</span></div>
+  <a href="./index.html">← Back to Portfolio</a>
+</header>
+
+<main>
+  <section class="chat-card">
+
+    <div class="chat-header">
+      <div class="avatar">S</div>
+      <div>
+        <h2>Supriya's Portfolio Assistant</h2>
+        <p><span class="online">●</span> Available to answer recruiter questions</p>
+      </div>
+    </div>
+
+    <div class="chat-body">
+
+      <div class="welcome">
+        Hello! Welcome to Supriya Parkala's portfolio.
+        I'm her portfolio assistant. Ask me about her technical
+        skills, cloud experience, projects, education, or professional background.
+      </div>
+
+      <div class="suggestions">
+        <button onclick="ask('Tell me about Supriya')">About Supriya</button>
+        <button onclick="ask('What are her technical skills?')">Technical Skills</button>
+        <button onclick="ask('Tell me about her cloud experience')">Cloud Experience</button>
+        <button onclick="ask('What projects has she worked on?')">Projects</button>
+        <button onclick="ask('Tell me about her education')">Education</button>
+        <button onclick="ask('How can I contact Supriya?')">Contact</button>
+      </div>
+
+      <div id="messages" aria-live="polite">
+        <div class="message bot">
+          Hi! What would you like to know about Supriya?
+        </div>
+      </div>
+
+      <div class="chat-input">
+        <input
+          id="question"
+          type="text"
+          placeholder="Ask me anything about Supriya..."
+          onkeydown="if(event.key === 'Enter') sendMessage()"
+        >
+        <button onclick="sendMessage()">Send</button>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div class="footer">
+  Interested in connecting?
+  <a href="mailto:supriyaparkala05@gmail.com">Email Supriya</a>
+</div>
+
+<script>
+  const answers = [
+    {
+      keys: ["about", "introduce", "who", "background", "supriya"],
+      answer: "Supriya Parkala is a Data Engineer with 3 years of experience building scalable ETL and ELT data pipelines across cloud platforms. Her experience includes Python, SQL, PySpark, Google Cloud Platform, and AWS."
+    },
+    {
+      keys: ["skill", "technology", "technical", "programming", "tools"],
+      answer: "Supriya's technical skills include:\n\n• Python, SQL, and PySpark\n• BigQuery and Google Cloud Storage\n• Dataflow, Pub/Sub, Dataproc, and Cloud Composer\n• AWS S3, Glue, Lambda, and Redshift\n• Apache Spark and Hadoop\n• Airflow, dbt, and Dataform\n• REST APIs, JSON, Git, and CI/CD"
+    },
+    {
+      keys: ["cloud", "gcp", "google", "aws", "amazon"],
+      answer: "Supriya has hands-on experience with Google Cloud Platform and AWS. Her GCP experience includes BigQuery, GCS, Dataflow, Pub/Sub, Dataproc, and Cloud Composer. Her AWS experience includes S3, Glue, Lambda, and Redshift."
+    },
+    {
+      keys: ["project", "projects"],
+      answer: "Supriya has worked on data engineering solutions involving:\n\n• ETL and ELT pipeline development\n• Batch and streaming data processing\n• Cloud data integration and migration\n• Data quality and validation frameworks\n• E-commerce order, product, and customer analytics."
+    },
+    {
+      keys: ["experience", "work", "career", "professional"],
+      answer: "Supriya has 3 years of Data Engineering experience. Her professional experience includes Capgemini (March 2026–Present) and Equifax (January 2024–March 2026). She has worked with cloud data platforms, pipeline orchestration, data transformations, and analytics datasets."
+    },
+    {
+      keys: ["education", "degree", "university", "college"],
+      answer: "Supriya completed a Master of Science in Computer Science at Saint Leo University in 2023 and a Bachelor of Science in Computer Science from JNTU in 2020."
+    },
+    {
+      keys: ["contact", "email", "reach", "connect", "phone", "hire"],
+      answer: "You can contact Supriya at:\n\nEmail: supriyaparkala05@gmail.com\nPhone: (470) 909-1211\n\nShe would be happy to connect and discuss professional opportunities."
+    },
+    {
+      keys: ["hire", "opportunity", "job", "available", "recruit"],
+      answer: "Thank you for your interest in Supriya! Please reach out to her directly at supriyaparkala05@gmail.com to discuss opportunities and next steps."
+    }
+  ];
+
+  function addMessage(text, type) {
+    const messages = document.getElementById("messages");
+    const item = document.createElement("div");
+    item.className = "message " + type;
+    item.textContent = text;
+    messages.appendChild(item);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function getAnswer(question) {
+    const q = question.toLowerCase();
+
+    for (const item of answers) {
+      if (item.keys.some(key => q.includes(key))) {
+        return item.answer;
+      }
+    }
+
+    return "Thanks for your question! I can help with Supriya's background, technical skills, GCP and AWS experience, projects, education, and contact information. For anything more specific, please contact her at supriyaparkala05@gmail.com.";
+  }
+
+  function ask(question) {
+    addMessage(question, "user");
+    addMessage(getAnswer(question), "bot");
+  }
+
+  function sendMessage() {
+    const input = document.getElementById("question");
+    const question = input.value.trim();
+
+    if (!question) return;
+
+    ask(question);
+    input.value = "";
+    input.focus();
+  }
+</script>
+
+</body>
+</html>
