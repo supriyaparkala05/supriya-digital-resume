@@ -1,261 +1,509 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Supriya Parkala | Data Engineer</title>
-<meta name="description" content="Supriya Parkala — Data Engineer specializing in cloud data engineering, ETL pipelines, Python, SQL, PySpark, GCP and AWS.">
+<meta name="description" content="Supriya Parkala — Data Engineer building reliable cloud data pipelines with Python, SQL, PySpark, GCP and AWS.">
+<meta name="theme-color" content="#b83b2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#101114;--panel:#191b20;--text:#f5f3ef;--muted:#a6a6ad;--red:#e85d5d;--line:#303139}
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+:root {
+  --paper:#f7f6f3;
+  --white:#fff;
+  --ink:#17191d;
+  --muted:#666a70;
+  --line:#e3e1dc;
+  --red:#c83f3b;
+  --red-dark:#a82f2c;
+  --night:#17191d;
+  --night-muted:#b6b8bd;
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
-header{position:sticky;top:0;z-index:10;background:#101114ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.nav{max-width:1200px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.logo{font-weight:700;letter-spacing:1px}.logo span{color:var(--red)}
-nav{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-nav a:hover{color:var(--red)}
-.hero{max-width:1200px;margin:auto;padding:90px 24px 75px;display:grid;grid-template-columns:1.4fr .8fr;gap:55px;align-items:center}
-.eyebrow{color:var(--red);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
-h1{font-family:'Playfair Display',serif;font-size:clamp(48px,7vw,82px);line-height:1.04;margin:20px 0}
-h1 span{color:var(--red)}
-.hero p{color:var(--muted);line-height:1.9;max-width:650px;font-size:16px}
-.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-block;padding:13px 21px;border-radius:5px;font-weight:700;font-size:13px;border:1px solid var(--red)}
-.primary{background:var(--red);color:white}.secondary{color:white}
-.profile{border:1px solid var(--line);padding:12px;background:var(--panel);max-width:360px;margin:auto;transform:rotate(2deg)}
-.profile img{width:100%;height:390px;object-fit:cover;display:block;background:#25262b}
-.profile-caption{padding:16px 8px 8px;color:var(--muted);font-size:12px;letter-spacing:2px}
-section{max-width:1200px;margin:auto;padding:70px 24px;border-top:1px solid var(--line)}
-.section-label{color:var(--red);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
-h2{font-family:'Playfair Display',serif;font-size:40px;margin:12px 0 30px}
-.about-grid,.experience-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}
-p{line-height:1.8}
-.muted{color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat{background:var(--panel);padding:22px;border:1px solid var(--line)}
-.stat strong{font-size:27px;color:var(--red);display:block}
-.stat span{font-size:12px;color:var(--muted)}
-.skills{display:flex;flex-wrap:wrap;gap:10px}
-.tag{padding:9px 13px;background:var(--panel);border:1px solid var(--line);border-radius:4px;color:#ddd;font-size:13px}
-.card{background:var(--panel);border:1px solid var(--line);padding:25px;border-radius:6px;margin-bottom:16px}
-.card h3{margin:0 0 8px;font-size:19px}
-.card small{color:var(--red)}
-.card p{color:var(--muted);font-size:14px}
-.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.project-grid .card{margin:0}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
-input,textarea{width:100%;padding:14px;background:var(--panel);border:1px solid var(--line);color:white;margin:8px 0 15px;border-radius:4px;font:inherit}
-textarea{min-height:120px}
-footer{text-align:center;padding:35px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
-.assistant{position:fixed;right:20px;bottom:20px;z-index:20;width:290px;background:#202127;border:1px solid #44444d;border-radius:10px;box-shadow:0 12px 40px #0009;overflow:hidden}
-.assistant-head{padding:13px 15px;background:#292b32;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
-.assistant-head span{color:#8fe0a4;font-size:11px}
-.assistant-tabs{display:flex;border-bottom:1px solid var(--line)}
-.assistant-tabs button{flex:1;background:none;border:0;color:var(--muted);padding:11px 4px;font-size:11px}
-.assistant-tabs button.active{color:var(--red);border-bottom:2px solid var(--red)}
-.assistant-body{padding:15px;font-size:12px;color:var(--muted);line-height:1.7}
-.assistant-body button{background:var(--red);border:0;color:white;padding:10px 12px;border-radius:4px;margin-top:8px;font-size:12px}
-.assistant-body a{color:#fff;text-decoration:underline}
-.intro-video{display:block;width:100%;height:auto;border-radius:6px;background:#000;margin:10px 0 8px}
-.assistant-body .mute-button{background:#3a3c45;border:1px solid #555;color:#fff;padding:8px 11px;margin-top:6px}
-.assistant-body .video-note{font-size:11px;color:var(--muted);margin:4px 0 8px}
-@media(max-width:800px){.hero,.about-grid,.experience-grid,.contact-grid{grid-template-columns:1fr}.hero{padding-top:55px}.profile{max-width:300px}.project-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}nav{gap:12px}.assistant{width:260px;right:10px;bottom:10px}}
+img{max-width:100%}
+
+/* Navigation */
+.topbar{
+  position:absolute;top:0;left:0;right:0;z-index:30;
+  background:linear-gradient(180deg,rgba(72,20,17,.5),transparent);
+  color:white;
+}
+.nav{
+  max-width:var(--max);margin:auto;min-height:76px;
+  padding:0 28px;display:flex;align-items:center;
+  justify-content:space-between;gap:25px;
+}
+.brand{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.08em;font-size:16px;color:white}
+.brand b{color:#ffd1ca}
+.navlinks{display:flex;align-items:center;gap:24px;font-size:11px;font-weight:700;color:white}
+.navlinks a:hover{color:#ffe0dc}
+.nav-cta{
+  padding:11px 21px;border:1px solid rgba(255,255,255,.7);
+  color:white;font-size:11px;font-weight:800;border-radius:30px;
+}
+.nav-cta:hover{background:white;color:#a62f28}
+
+/* Full-screen AI portrait hero */
+.cinematic-hero{
+  position:relative;isolation:isolate;min-height:100svh;
+  height:min(900px,100svh);overflow:hidden;
+  background:#b83b2e;color:white;display:flex;
+  align-items:center;padding:110px max(7vw,28px) 90px;
+}
+.hero-art{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 38%;z-index:-3;
+}
+.hero-shade{
+  position:absolute;inset:0;z-index:-2;
+  background:
+    linear-gradient(90deg,rgba(117,27,20,.88) 0%,rgba(174,47,35,.69) 34%,rgba(174,47,35,.25) 68%,rgba(111,27,21,.36) 100%),
+    linear-gradient(0deg,rgba(77,19,16,.2),transparent 45%);
+  pointer-events:none;
+}
+.hero-inner{width:100%;max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.hero-copy-block{max-width:490px;margin-top:15px}
+.hero-kicker{font-size:11px;letter-spacing:.22em;font-weight:800;color:#ffe0d8}
+.hero-copy-block h1{
+  font:800 clamp(48px,6vw,78px)/1.04 Manrope,sans-serif;
+  letter-spacing:-.065em;margin:23px 0 20px;color:white;
+}
+.hero-copy-block h1 span{color:white}
+.hero-copy-block p{max-width:440px;color:rgba(255,255,255,.94);font-size:16px;line-height:1.75}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+.hero-button{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:43px;padding:0 23px;border-radius:28px;
+  font-size:11px;font-weight:800;letter-spacing:.04em;transition:.2s;
+}
+.hero-button-light{background:white;color:#262326;border:1px solid white}
+.hero-button-outline{border:1px solid rgba(255,255,255,.8);color:white;background:rgba(255,255,255,.06)}
+.hero-button:hover{transform:translateY(-2px)}
+.hero-scroll{
+  position:absolute;bottom:27px;left:50%;transform:translateX(-50%);
+  font-size:9px;letter-spacing:.18em;color:rgba(255,255,255,.82);white-space:nowrap;
+}
+.hero-scroll span{margin-left:8px;font-size:16px}
+
+/* Main sections */
+.wrap{max-width:var(--max);margin:auto;padding-left:28px;padding-right:28px}
+.section{padding-top:82px;padding-bottom:86px;border-top:1px solid var(--line)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-bottom:34px}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--red);font-weight:800;text-transform:uppercase}
+.section h2{font:800 clamp(30px,4vw,46px)/1.1 Manrope,sans-serif;letter-spacing:-.05em;margin:12px 0 0}
+.section-intro{max-width:430px;color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+.about-copy{font-size:15px;line-height:1.95;color:#555960;max-width:690px}
+.about-copy p{margin:0 0 17px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fact{padding:21px 17px;background:white;border:1px solid var(--line)}
+.fact strong{display:block;font:800 27px Manrope,sans-serif;color:var(--red);letter-spacing:-.05em}
+.fact span{display:block;margin-top:7px;color:var(--muted);font-size:10px;line-height:1.5;text-transform:uppercase;letter-spacing:.08em}
+
+/* Skills */
+.skills-section{background:white}
+.skill-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.skill-group{border:1px solid var(--line);padding:25px 26px;background:white}
+.skill-group h3{font:800 14px Manrope,sans-serif;margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #e7e5e1;background:#faf9f7;color:#45484d;padding:9px 11px;font-size:11px;font-weight:600}
+.chip:hover{border-color:var(--red);color:var(--red)}
+
+/* Experience */
+.experience{background:var(--night);color:#f7f6f3;border-top:0}
+.experience .section-intro{color:var(--night-muted)}
+.timeline{display:grid;grid-template-columns:190px 1fr;gap:34px;padding:30px 0;border-top:1px solid #383b41}
+.timeline:last-child{border-bottom:1px solid #383b41}
+.timeline-date{font-size:11px;color:#e18b86;letter-spacing:.1em;font-weight:800;text-transform:uppercase}
+.timeline-content h3{font:800 21px Manrope,sans-serif;margin:0 0 6px}
+.timeline-company{color:#c9cacf;font-size:12px;margin-bottom:15px}
+.timeline-content p{color:var(--night-muted);font-size:13px;line-height:1.9;max-width:790px;margin:0}
+.timeline-content ul{padding-left:18px;color:var(--night-muted);font-size:13px;line-height:1.9;margin:12px 0 0}
+.timeline-content li{padding-left:4px;margin:3px 0}
+
+/* Projects */
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.project{background:white;border:1px solid var(--line);padding:25px;min-height:230px;display:flex;flex-direction:column}
+.project-num{font:800 11px Manrope,sans-serif;color:var(--red);letter-spacing:.12em}
+.project h3{font:800 17px Manrope,sans-serif;margin:20px 0 10px}
+.project p{font-size:12px;line-height:1.8;color:var(--muted);margin:0 0 18px}
+.project .chips{margin-top:auto}
+.project .chip{font-size:10px;padding:7px 9px}
+
+/* Education */
+.education-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.education-card{background:white;border:1px solid var(--line);padding:25px}
+.education-card small{color:var(--red);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.education-card h3{font:800 17px Manrope,sans-serif;margin:12px 0 7px}
+.education-card p{color:var(--muted);font-size:12px;margin:0}
+
+/* Contact */
+.contact{background:#eeeae4}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px}
+.contact-info p{color:#5d6065;font-size:13px;line-height:1.9}
+.contact-line{margin:18px 0;font-size:13px}
+.contact-line strong{display:block;font-size:10px;color:var(--red);text-transform:uppercase;letter-spacing:.13em;margin-bottom:5px}
+.contact-form{background:white;border:1px solid var(--line);padding:26px}
+.contact-form label{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#555;margin:10px 0 6px}
+.contact-form input,.contact-form textarea{width:100%;border:1px solid var(--line);background:#faf9f7;padding:12px;font:13px 'DM Sans',sans-serif;color:var(--ink);outline:none}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--red)}
+.contact-form textarea{min-height:105px;resize:vertical}
+.contact-form button{margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 19px;font-size:12px;font-weight:800;letter-spacing:.02em;border:1px solid var(--ink);transition:.2s}
+.btn-primary{background:var(--red);border-color:var(--red);color:white}
+.btn-primary:hover{background:var(--red-dark)}
+.footer{padding:25px 28px;text-align:center;background:var(--night);color:#aeb0b5;font-size:10px;letter-spacing:.08em}
+
+/* Video intro companion */
+.companion{
+  position:fixed;right:22px;bottom:22px;width:315px;z-index:50;
+  background:white;border:1px solid #dedbd5;box-shadow:0 16px 55px #15151526;
+}
+.companion-head{padding:13px 15px;background:var(--night);color:white;display:flex;justify-content:space-between;align-items:center}
+.companion-title{font:800 11px Manrope,sans-serif;letter-spacing:.04em}
+.online{font-size:9px;color:#a5d7ad;letter-spacing:.1em}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:#faf9f7;padding:12px 3px;font-size:10px;font-weight:800;color:#73767b}
+.tabs button.active{background:white;color:var(--red);box-shadow:inset 0 -2px var(--red)}
+.companion-body{padding:13px 14px;color:#62666c;font-size:11px;line-height:1.6}
+.companion-body p{margin:5px 0 8px}
+.intro-video{display:block;width:100%;max-height:220px;object-fit:contain;background:#111;margin:9px 0 8px}
+.sound-btn,.mini-btn{border:1px solid #d8d5d0;background:#f7f6f3;color:#292b30;padding:8px 10px;font-size:10px;font-weight:800}
+.sound-btn:hover,.mini-btn:hover{border-color:var(--red);color:var(--red)}
+.assistant-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.companion-body a{color:var(--red);font-weight:700;text-decoration:underline}
+.companion-note{font-size:9px;color:#888;margin-top:7px!important}
+
+/* Responsive */
+@media(max-width:900px){
+  .navlinks{gap:13px;font-size:10px}
+  .cinematic-hero{padding-left:6vw;padding-right:6vw}
+  .hero-copy-block{max-width:430px}
+  .projects-grid{grid-template-columns:1fr 1fr}
+  .companion{width:290px;right:12px;bottom:12px}
+}
+@media(max-width:680px){
+  .nav{min-height:64px;padding:0 18px}
+  .navlinks{display:none}
+  .nav-cta{padding:9px 14px;font-size:10px}
+  .cinematic-hero{min-height:90svh;height:90svh;padding:105px 23px 75px;align-items:flex-end}
+  .hero-art{object-position:58% center}
+  .hero-shade{
+    background:linear-gradient(90deg,rgba(103,23,19,.72),rgba(120,29,23,.28)),
+    linear-gradient(0deg,rgba(80,15,14,.78) 0%,rgba(100,20,18,.35) 58%,rgba(100,20,18,.12) 100%);
+  }
+  .hero-copy-block{max-width:100%;margin:0 0 25px}
+  .hero-copy-block h1{font-size:clamp(43px,12vw,61px);margin:17px 0}
+  .hero-copy-block p{font-size:13px;max-width:340px}
+  .hero-kicker{font-size:9px}
+  .hero-scroll{bottom:13px}
+  .wrap{padding-left:20px;padding-right:20px}
+  .section{padding-top:62px;padding-bottom:65px}
+  .section-head{display:block}
+  .section-intro{margin-top:15px}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:25px}
+  .facts{grid-template-columns:repeat(3,1fr)}
+  .fact{padding:15px 11px}
+  .fact strong{font-size:22px}
+  .skill-groups,.projects-grid,.education-grid{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr;gap:12px}
+  .companion{width:min(310px,calc(100vw - 24px));right:12px;bottom:12px}
+  .contact-form{padding:19px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
 </style>
 </head>
+
 <body>
-<header>
-<div class="nav">
-<div class="logo">SUPRIYA<span>.</span></div>
-<nav>
-<a href="#about">About</a><a href="#skills">Expertise</a>
-<a href="#experience">Experience</a><a href="#projects">Projects</a>
-<a href="#education">Education</a><a href="#contact">Contact</a>
-</nav>
-</div>
+<header class="topbar">
+  <div class="nav">
+    <a class="brand" href="#home">SUPRIYA<b>.</b></a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#skills">EXPERTISE</a>
+      <a href="#experience">EXPERIENCE</a>
+      <a href="#education">EDUCATION</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+    <a class="nav-cta" href="#contact">HIRE ME ↗</a>
+  </div>
 </header>
 
-<main>
-<div class="hero">
-<div>
-<div class="eyebrow">Data Engineer · Cloud & Data Platforms</div>
-<h1>Building data<br>that <span>moves</span><br>business forward.</h1>
-<p>I'm Supriya Parkala, a Data Engineer with 3 years of experience building cloud-based data pipelines, ETL/ELT workflows, and analytical data solutions across GCP and AWS.</p>
-<div class="actions">
-<a class="btn primary" href="#contact">Let's Connect ↗</a>
-<button class="btn secondary" onclick="openIntroVideo()">▶ Watch My Introduction</button>
-<a class="btn secondary" href="mailto:supriyaparkala05@gmail.com">Email Me</a>
-</div>
-</div>
-<div class="profile">
-<img src="supriya-profile.jpeg" alt="Supriya Parkala profile photo">
-<div class="profile-caption">SUPRIYA PARKALA · DATA ENGINEER</div>
-</div>
-</div>
+<main id="home">
 
-<section id="about">
-<div class="section-label">01 / About Me</div>
-<h2>Turning complex data into clarity.</h2>
-<div class="about-grid">
-<div>
-<p>I'm a Data Engineer passionate about designing reliable data solutions that help teams make better decisions. My experience spans cloud data platforms, data integration, transformation, orchestration, and production support.</p>
-<p class="muted">I work with Python, SQL, PySpark, BigQuery, Dataflow, Pub/Sub, Dataproc, AWS Glue, Redshift, and cloud orchestration tools to build and maintain data workflows.</p>
-</div>
-<div class="stats">
-<div class="stat"><strong>3+</strong><span>Years of experience</span></div>
-<div class="stat"><strong>GCP</strong><span>Cloud data platform</span></div>
-<div class="stat"><strong>AWS</strong><span>Cloud ecosystem</span></div>
-</div>
-</div>
+<section class="cinematic-hero" aria-label="Supriya Parkala introduction">
+  <img class="hero-art" src="supriya-ai-hero.png" alt="AI-styled illustration of Supriya Parkala in a white blazer against a red background">
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <div class="hero-copy-block">
+      <div class="hero-kicker">DATA ENGINEER · CLOUD & DATA PLATFORMS</div>
+      <h1>Hi, I'm<br><span>Supriya Parkala</span></h1>
+      <p>Data Engineer with 3 years of experience building scalable ETL/ELT pipelines, cloud data platforms, and analytics-ready datasets across GCP and AWS.</p>
+      <div class="hero-actions">
+        <a class="hero-button hero-button-light" href="#projects">VIEW MY WORK</a>
+        <a class="hero-button hero-button-outline" href="mailto:supriyaparkala05@gmail.com?subject=Resume%20Request">REQUEST RESUME ↓</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div>
 </section>
 
-<section id="skills">
-<div class="section-label">02 / Technical Expertise</div>
-<h2>My technology toolkit.</h2>
-<h3>Programming & Processing</h3>
-<div class="skills">
-<span class="tag">Python</span><span class="tag">SQL</span><span class="tag">PySpark</span><span class="tag">Apache Spark</span><span class="tag">Hadoop</span>
-</div>
-<h3>Cloud Platforms</h3>
-<div class="skills">
-<span class="tag">Google BigQuery</span><span class="tag">Google Cloud Storage</span><span class="tag">Dataflow</span><span class="tag">Pub/Sub</span><span class="tag">Dataproc</span><span class="tag">Cloud Composer</span><span class="tag">AWS S3</span><span class="tag">AWS Glue</span><span class="tag">AWS Lambda</span><span class="tag">Amazon Redshift</span><span class="tag">Azure Data Factory</span><span class="tag">Databricks</span>
-</div>
-<h3>Data Engineering & Tools</h3>
-<div class="skills">
-<span class="tag">ETL / ELT</span><span class="tag">Apache Airflow</span><span class="tag">dbt</span><span class="tag">Dataform</span><span class="tag">Data Modeling</span><span class="tag">Data Warehousing</span><span class="tag">Data Quality</span><span class="tag">Git</span><span class="tag">CI/CD</span><span class="tag">REST APIs</span><span class="tag">JSON</span>
-</div>
+<section class="section wrap" id="about">
+  <div class="section-head">
+    <div><div class="eyebrow">01 / Profile</div><h2>Thoughtful engineering.<br>Reliable data foundations.</h2></div>
+    <p class="section-intro">Building trusted data workflows through practical engineering, thoughtful design, and a focus on quality.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-copy">
+      <p>I'm a Data Engineer focused on designing, developing, and supporting cloud-based data solutions. My experience spans batch and streaming ETL/ELT pipelines, data integration, transformation, orchestration, and production support.</p>
+      <p>I work across GCP and AWS ecosystems using Python, SQL, PySpark, BigQuery, Dataflow, Pub/Sub, Dataproc, AWS Glue, and Redshift. I enjoy translating business requirements into clear data workflows that teams can trust and use.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><strong>3+</strong><span>Years in data engineering</span></div>
+      <div class="fact"><strong>GCP</strong><span>Cloud data ecosystem</span></div>
+      <div class="fact"><strong>AWS</strong><span>Cloud engineering</span></div>
+    </div>
+  </div>
 </section>
 
-<section id="experience">
-<div class="section-label">03 / Career Journey</div>
-<h2>Professional experience.</h2>
-<div class="card">
-<small>MAR 2026 — PRESENT</small>
-<h3>Data Engineer · Capgemini</h3>
-<p>Working across cloud data engineering with AWS, Azure, Python, SQL, and PySpark. Experience includes data integration, source-to-target mapping, REST API and JSON processing, cloud storage, data quality, automation, and production monitoring.</p>
-</div>
-<div class="card">
-<small>JAN 2024 — MAR 2026</small>
-<h3>Data Engineer · Equifax</h3>
-<p>Worked on GCP data engineering solutions using Python, SQL, PySpark, Dataflow, Pub/Sub, Dataproc, BigQuery, Cloud Composer, and Cloud Storage. Contributed to batch and streaming pipelines, data transformation, workflow orchestration, data quality, and platform optimization.</p>
-</div>
+<section class="section skills-section" id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">02 / Expertise</div><h2>Technical toolkit.</h2></div>
+      <p class="section-intro">A practical set of technologies for building, orchestrating, and maintaining modern data platforms.</p>
+    </div>
+    <div class="skill-groups">
+      <article class="skill-group"><h3>PROGRAMMING & PROCESSING</h3><div class="chips">
+        <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PySpark</span><span class="chip">Apache Spark</span><span class="chip">Hadoop</span>
+      </div></article>
+      <article class="skill-group"><h3>CLOUD PLATFORMS</h3><div class="chips">
+        <span class="chip">Google Cloud Platform</span><span class="chip">BigQuery</span><span class="chip">Google Cloud Storage</span><span class="chip">Dataflow</span><span class="chip">Pub/Sub</span><span class="chip">Dataproc</span><span class="chip">AWS</span><span class="chip">S3</span><span class="chip">AWS Glue</span><span class="chip">Lambda</span><span class="chip">Redshift</span><span class="chip">Azure Data Factory</span><span class="chip">Databricks</span><span class="chip">ADLS</span>
+      </div></article>
+      <article class="skill-group"><h3>ETL, ORCHESTRATION & ANALYTICS</h3><div class="chips">
+        <span class="chip">ETL / ELT</span><span class="chip">Apache Airflow</span><span class="chip">Cloud Composer</span><span class="chip">dbt</span><span class="chip">Dataform</span><span class="chip">Batch Processing</span><span class="chip">Streaming</span><span class="chip">Incremental Loads</span>
+      </div></article>
+      <article class="skill-group"><h3>DATA ENGINEERING PRACTICES</h3><div class="chips">
+        <span class="chip">Data Modeling</span><span class="chip">Data Warehousing</span><span class="chip">Data Lakes</span><span class="chip">Data Quality</span><span class="chip">Data Validation</span><span class="chip">Source-to-Target Mapping</span><span class="chip">Git</span><span class="chip">CI/CD</span><span class="chip">REST APIs</span><span class="chip">JSON</span>
+      </div></article>
+    </div>
+  </div>
 </section>
 
-<section id="projects">
-<div class="section-label">04 / Selected Work</div>
-<h2>Data engineering in action.</h2>
-<div class="project-grid">
-<div class="card"><small>DATA PIPELINES</small><h3>Batch & Streaming Data</h3><p>Data engineering experience involving batch and streaming processing with cloud-native services and distributed data processing tools.</p><div class="skills"><span class="tag">Dataflow</span><span class="tag">Pub/Sub</span><span class="tag">PySpark</span></div></div>
-<div class="card"><small>CLOUD DATA</small><h3>Cloud Data Integration</h3><p>Integrating data from multiple sources and building transformation workflows for analytical and reporting use cases.</p><div class="skills"><span class="tag">AWS Glue</span><span class="tag">S3</span><span class="tag">Redshift</span></div></div>
-<div class="card"><small>ANALYTICS</small><h3>Data Warehousing</h3><p>Working with analytical SQL, data modeling, transformation workflows, and data quality practices for dependable datasets.</p><div class="skills"><span class="tag">BigQuery</span><span class="tag">SQL</span><span class="tag">dbt</span></div></div>
-</div>
-<p class="muted">These are portfolio capability highlights based on the experience summary. We can replace them with verified project names, architecture diagrams, and outcomes.</p>
+<section class="section experience" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">03 / Career</div><h2>Professional experience.</h2></div>
+      <p class="section-intro">Contributing to enterprise data initiatives across cloud platforms, integration, and analytics.</p>
+    </div>
+    <article class="timeline">
+      <div class="timeline-date">March 2026 — Present</div>
+      <div class="timeline-content">
+        <h3>Data Engineer</h3><div class="timeline-company">Capgemini</div>
+        <p>Working on cloud-based data engineering solutions supporting enterprise data integration and migration initiatives across AWS and Microsoft Azure environments.</p>
+        <ul>
+          <li>Develop and maintain ETL/ELT workflows using AWS Glue, Python, SQL, and PySpark.</li>
+          <li>Integrate REST APIs and process JSON data for downstream data services and reporting.</li>
+          <li>Work with Amazon S3 and Redshift for raw, intermediate, and processed datasets.</li>
+          <li>Support workflow automation, data validation, monitoring, and production troubleshooting.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="timeline">
+      <div class="timeline-date">January 2024 — March 2026</div>
+      <div class="timeline-content">
+        <h3>Data Engineer</h3><div class="timeline-company">Equifax</div>
+        <p>Worked on GCP data engineering solutions using Python, SQL, PySpark, and cloud-native data services to support batch and streaming data processing.</p>
+        <ul>
+          <li>Built and supported data workflows using Dataflow, Pub/Sub, Dataproc, and Cloud Composer.</li>
+          <li>Used BigQuery and analytical SQL to transform and prepare data for downstream use.</li>
+          <li>Worked with Cloud Storage, dbt, and Dataform for data integration and transformation.</li>
+          <li>Contributed to data quality, workflow orchestration, query optimization, and production support.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
 </section>
 
-<section id="education">
-<div class="section-label">05 / Education</div>
-<h2>Academic foundation.</h2>
-<div class="card"><h3>Master of Science · Computer Science</h3><p>Saint Leo University · 2023</p></div>
-<div class="card"><h3>Bachelor of Science · Computer Science</h3><p>Jawaharlal Nehru Technological University · 2020</p></div>
+<section class="section wrap" id="projects">
+  <div class="section-head">
+    <div><div class="eyebrow">04 / Selected capabilities</div><h2>Data work, end to end.</h2></div>
+    <p class="section-intro">A snapshot of the data engineering areas represented in my experience.</p>
+  </div>
+  <div class="projects-grid">
+    <article class="project">
+      <div class="project-num">01 — PIPELINES</div><h3>Batch & Streaming Processing</h3>
+      <p>Building and supporting data ingestion and transformation workflows for scheduled and event-driven processing.</p>
+      <div class="chips"><span class="chip">Dataflow</span><span class="chip">Pub/Sub</span><span class="chip">PySpark</span></div>
+    </article>
+    <article class="project">
+      <div class="project-num">02 — INTEGRATION</div><h3>Cloud Data Integration</h3>
+      <p>Combining data from multiple sources and preparing reliable datasets for downstream services and reporting.</p>
+      <div class="chips"><span class="chip">AWS Glue</span><span class="chip">S3</span><span class="chip">Redshift</span></div>
+    </article>
+    <article class="project">
+      <div class="project-num">03 — ANALYTICS</div><h3>Data Warehousing</h3>
+      <p>Transforming and organizing analytical data with SQL and modern data transformation practices.</p>
+      <div class="chips"><span class="chip">BigQuery</span><span class="chip">SQL</span><span class="chip">dbt</span></div>
+    </article>
+  </div>
 </section>
 
-<section id="contact">
-<div class="section-label">06 / Get in Touch</div>
-<h2>Let's build something meaningful.</h2>
-<div class="contact-grid">
-<div>
-<p class="muted">Open to connecting with recruiters, engineering teams, and professionals working on data platforms and cloud technologies.</p>
-<p><strong>Email:</strong> <a href="mailto:supriyaparkala05@gmail.com">supriyaparkala05@gmail.com</a></p>
-<p><strong>Phone:</strong> <a href="tel:+14709091211">(470) 909-1211</a></p>
-<p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/supriya-p-b54743271/" target="_blank">View LinkedIn ↗</a></p>
-</div>
-<form onsubmit="sendEmail(event)">
-<label>Your name</label><input id="visitorName" required placeholder="Your name">
-<label>Your email</label><input id="visitorEmail" type="email" required placeholder="you@example.com">
-<label>Message</label><textarea id="visitorMessage" required placeholder="Tell me about the opportunity..."></textarea>
-<button class="btn primary" type="submit">Send Message ↗</button>
-</form>
-</div>
+<section class="section wrap" id="education">
+  <div class="section-head">
+    <div><div class="eyebrow">05 / Education</div><h2>Academic foundation.</h2></div>
+  </div>
+  <div class="education-grid">
+    <article class="education-card"><small>2023</small><h3>Master of Science · Computer Science</h3><p>Saint Leo University</p></article>
+    <article class="education-card"><small>2020</small><h3>Bachelor of Science · Computer Science</h3><p>Jawaharlal Nehru Technological University</p></article>
+  </div>
 </section>
+
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">06 / Contact</div><h2>Let's start a conversation.</h2></div>
+      <p class="section-intro">Interested in data engineering, cloud platforms, or an opportunity to work together? I'd be happy to connect.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-line"><strong>Email</strong><a href="mailto:supriyaparkala05@gmail.com">supriyaparkala05@gmail.com</a></div>
+        <div class="contact-line"><strong>Phone</strong><a href="tel:+14709091211">(470) 909-1211</a></div>
+        <div class="contact-line"><strong>LinkedIn</strong><a href="https://www.linkedin.com/in/supriya-p-b54743271/" target="_blank" rel="noopener">linkedin.com/in/supriya-p-b54743271 ↗</a></div>
+      </div>
+      <form class="contact-form" onsubmit="sendEmail(event)">
+        <label for="visitorName">Your name</label><input id="visitorName" required placeholder="Name">
+        <label for="visitorEmail">Email address</label><input id="visitorEmail" type="email" required placeholder="you@example.com">
+        <label for="visitorMessage">Message</label><textarea id="visitorMessage" required placeholder="How can we connect?"></textarea>
+        <button class="btn btn-primary" type="submit">SEND MESSAGE ↗</button>
+      </form>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer>© 2026 Supriya Parkala · Designed with purpose.</footer>
+<footer class="footer">© 2026 SUPRIYA PARKALA · DATA ENGINEER · BUILT WITH CARE</footer>
 
-<div class="assistant">
-<div class="assistant-head">Supriya's AI Assistant <span>● ONLINE</span></div>
-<div class="assistant-tabs">
-<button class="active" onclick="showTab('intro',this)">Video Intro</button>
-<button onclick="showTab('talk',this)">Let's Talk</button>
-<button onclick="showTab('resume',this)">Resume</button>
-</div>
-<div class="assistant-body" id="assistantContent">
-Meet Supriya through her video introduction.
-<video class="intro-video" id="introVideo" autoplay muted loop controls playsinline preload="auto">
-<source src="Supriya%20Portfolio.mp4" type="video/mp4">
-Your browser does not support HTML5 video. Please use a modern browser to watch the introduction.
-</video>
-<button class="mute-button" type="button" onclick="toggleVideoMute()">🔊 Turn Sound On</button>
-<p class="video-note">The video plays automatically and repeats. Turn sound on whenever you like.</p>
-</div>
-</div>
+<aside class="companion" aria-label="Supriya portfolio assistant">
+  <div class="companion-head">
+    <div class="companion-title">SUPRIYA · PORTFOLIO GUIDE</div>
+    <div class="online">● AVAILABLE</div>
+  </div>
+  <div class="tabs">
+    <button class="active" onclick="showTab('intro',this)">VIDEO INTRO</button>
+    <button onclick="showTab('talk',this)">LET'S TALK</button>
+    <button onclick="showTab('resume',this)">RESUME</button>
+  </div>
+  <div class="companion-body" id="assistantContent">
+    Watch Supriya's introduction.
+    <video class="intro-video" id="introVideo" autoplay muted loop playsinline controls preload="auto">
+      <source src="Supriya%20Portfolio.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <button class="sound-btn" type="button" onclick="toggleVideoMute()">🔊 Turn sound on</button>
+    <p class="companion-note">The introduction plays muted and loops automatically. Turn sound on whenever you like.</p>
+  </div>
+</aside>
 
 <script>
-function renderIntroVideo(){
- const content=document.getElementById("assistantContent");
- content.innerHTML=`Meet Supriya through her video introduction.
- <video class="intro-video" id="introVideo" autoplay muted loop controls playsinline preload="auto">
-   <source src="Supriya%20Portfolio.mp4" type="video/mp4">
-   Your browser does not support HTML5 video.
- </video>
- <button class="mute-button" type="button" onclick="toggleVideoMute()">🔊 Turn Sound On</button>
- <p class="video-note">The video plays automatically and repeats. Turn sound on whenever you like.</p>`;
- const video=document.getElementById("introVideo");
- if(video){video.muted=true;video.loop=true;video.play().catch(()=>{});}
+function renderIntro(){
+  const content=document.getElementById('assistantContent');
+  content.innerHTML=`Watch Supriya's introduction.
+  <video class="intro-video" id="introVideo" autoplay muted loop playsinline controls preload="auto">
+    <source src="Supriya%20Portfolio.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+  <button class="sound-btn" type="button" onclick="toggleVideoMute()">🔊 Turn sound on</button>
+  <p class="companion-note">The introduction plays muted and loops automatically. Turn sound on whenever you like.</p>`;
+  const video=document.getElementById('introVideo');
+  if(video){
+    video.muted=true;
+    video.loop=true;
+    video.play().catch(()=>{});
+  }
 }
-function openIntroVideo(){
- const introTab=document.querySelector('.assistant-tabs button');
- showTab('intro',introTab);
- document.querySelector('.assistant').scrollIntoView({behavior:'smooth',block:'end'});
-}
-function toggleVideoMute(){
- const video=document.getElementById('introVideo');
- if(!video)return;
- video.muted=!video.muted;
- const button=document.querySelector('#assistantContent .mute-button');
- if(button)button.textContent=video.muted?'🔊 Turn Sound On':'🔇 Mute Video';
- if(!video.paused) return;
- video.play().catch(()=>{});
-}
+
 function showTab(tab,button){
- document.querySelectorAll('.assistant-tabs button').forEach(b=>b.classList.remove('active'));
- if(button)button.classList.add('active');
- const content=document.getElementById('assistantContent');
- if(tab==='intro')renderIntroVideo();
- if(tab==='talk')content.innerHTML='Hello! I can help you explore Supriya’s experience, skills, and education. Choose a topic:<br><button onclick="answerQuestion(1)">Technical skills</button> <button onclick="answerQuestion(2)">Work experience</button>';
- if(tab==='resume')content.innerHTML='Want to connect or request Supriya’s resume?<br><a href="mailto:supriyaparkala05@gmail.com?subject=Resume%20Request">Request resume by email ↗</a>';
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+  const content=document.getElementById('assistantContent');
+
+  if(tab==='intro'){
+    renderIntro();
+    return;
+  }
+
+  if(tab==='talk'){
+    content.innerHTML=`Hello! I'm Supriya's portfolio guide. What would you like to explore?
+    <div class="assistant-actions">
+      <button class="mini-btn" onclick="answerQuestion(1)">Technical skills</button>
+      <button class="mini-btn" onclick="answerQuestion(2)">Work experience</button>
+      <button class="mini-btn" onclick="answerQuestion(3)">Education</button>
+    </div>
+    <p class="companion-note">This is a guided portfolio demo, not a live AI chat.</p>`;
+  }
+
+  if(tab==='resume'){
+    content.innerHTML=`Would you like to request Supriya's resume?
+    <p><a href="mailto:supriyaparkala05@gmail.com?subject=Resume%20Request">Request resume by email ↗</a></p>
+    <p class="companion-note">A downloadable PDF can be added here when the resume file is ready.</p>`;
+  }
 }
-window.addEventListener("load",function(){
- const video=document.getElementById("introVideo");
- if(video){video.muted=true;video.loop=true;video.play().catch(()=>{});}
-});
+
 function answerQuestion(n){
- const content=document.getElementById('assistantContent');
- if(n===1)content.textContent='Supriya works with Python, SQL, PySpark, BigQuery, Dataflow, Pub/Sub, Dataproc, AWS Glue, S3, Redshift, Airflow, and dbt.';
- if(n===2)content.textContent='Supriya has worked as a Data Engineer at Capgemini since March 2026 and previously at Equifax from January 2024 to March 2026.';
+  const content=document.getElementById('assistantContent');
+  const answers={
+    1:'Supriya works with Python, SQL, PySpark, BigQuery, Dataflow, Pub/Sub, Dataproc, AWS Glue, S3, Redshift, Airflow, and dbt.',
+    2:'Supriya has worked as a Data Engineer at Capgemini since March 2026 and previously at Equifax from January 2024 to March 2026.',
+    3:'Supriya completed an MS in Computer Science at Saint Leo University in 2023 and a BS in Computer Science at Jawaharlal Nehru Technological University in 2020.'
+  };
+  content.textContent=answers[n];
 }
+
+function toggleVideoMute(){
+  const video=document.getElementById('introVideo');
+  if(!video)return;
+  video.muted=!video.muted;
+  const button=document.querySelector('.sound-btn');
+  if(button){
+    button.textContent=video.muted?'🔊 Turn sound on':'🔇 Mute video';
+  }
+}
+
 function sendEmail(event){
- event.preventDefault();
- const name=document.getElementById('visitorName').value;
- const email=document.getElementById('visitorEmail').value;
- const message=document.getElementById('visitorMessage').value;
- const subject=encodeURIComponent('Portfolio inquiry from '+name);
- const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);
- window.location.href='mailto:supriyaparkala05@gmail.com?subject='+subject+'&body='+body;
+  event.preventDefault();
+  const name=document.getElementById('visitorName').value;
+  const email=document.getElementById('visitorEmail').value;
+  const message=document.getElementById('visitorMessage').value;
+  const subject=encodeURIComponent('Portfolio inquiry from '+name);
+  const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);
+  window.location.href='mailto:supriyaparkala05@gmail.com?subject='+subject+'&body='+body;
 }
+
+window.addEventListener('load',()=>{
+  const video=document.getElementById('introVideo');
+  if(video){
+    video.muted=true;
+    video.loop=true;
+    video.play().catch(()=>{});
+  }
+});
 </script>
 </body>
 </html>
