@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -62,6 +61,9 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px;border-t
 .assistant-body{padding:15px;font-size:12px;color:var(--muted);line-height:1.7}
 .assistant-body button{background:var(--red);border:0;color:white;padding:10px 12px;border-radius:4px;margin-top:8px;font-size:12px}
 .assistant-body a{color:#fff;text-decoration:underline}
+.intro-video{display:block;width:100%;height:auto;border-radius:6px;background:#000;margin:10px 0 8px}
+.assistant-body .mute-button{background:#3a3c45;border:1px solid #555;color:#fff;padding:8px 11px;margin-top:6px}
+.assistant-body .video-note{font-size:11px;color:var(--muted);margin:4px 0 8px}
 @media(max-width:800px){.hero,.about-grid,.experience-grid,.contact-grid{grid-template-columns:1fr}.hero{padding-top:55px}.profile{max-width:300px}.project-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}nav{gap:12px}.assistant{width:260px;right:10px;bottom:10px}}
 </style>
 </head>
@@ -85,7 +87,7 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px;border-t
 <p>I'm Supriya Parkala, a Data Engineer with 3 years of experience building cloud-based data pipelines, ETL/ELT workflows, and analytical data solutions across GCP and AWS.</p>
 <div class="actions">
 <a class="btn primary" href="#contact">Let's Connect ↗</a>
-<button class="btn secondary" onclick="speakIntro()">▶ Hear My Introduction</button>
+<button class="btn secondary" onclick="openIntroVideo()">▶ Watch My Introduction</button>
 <a class="btn secondary" href="mailto:supriyaparkala05@gmail.com">Email Me</a>
 </div>
 </div>
@@ -191,45 +193,60 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px;border-t
 <button onclick="showTab('resume',this)">Resume</button>
 </div>
 <div class="assistant-body" id="assistantContent">
-Welcome! I'm Supriya's portfolio assistant. Play her introduction to learn about her background.
-<br><button onclick="speakIntro()">▶ Play Introduction</button>
+Meet Supriya through her video introduction.
+<video class="intro-video" id="introVideo" controls playsinline preload="metadata">
+<source src="Supriya%20Portfolio.mp4" type="video/mp4">
+Your browser does not support HTML5 video. Please use a modern browser to watch the introduction.
+</video>
+<button class="mute-button" type="button" onclick="toggleVideoMute()">Mute / Unmute</button>
+<p class="video-note">Press play to watch Supriya's introduction. Use the video controls to pause or adjust the volume.</p>
 </div>
 </div>
 
 <script>
-const introduction = "Hello, and welcome to my portfolio. My name is Supriya Parkala. I am a Data Engineer with three years of experience building cloud-based data pipelines and data solutions. I work with Python, SQL, PySpark, Google Cloud Platform, and Amazon Web Services. My experience includes batch and streaming pipelines, data integration, data transformation, orchestration, and data quality. Thank you for visiting my portfolio. I would love to connect and discuss opportunities.";
-
-function speakIntro(){
- if(!("speechSynthesis" in window)){alert("Speech is not supported in this browser.");return;}
- window.speechSynthesis.cancel();
- const msg=new SpeechSynthesisUtterance(introduction);
- msg.lang="en-US";msg.rate=0.94;msg.pitch=1.08;
- const voices=window.speechSynthesis.getVoices();
- const femaleVoice=voices.find(v=>v.lang==="en-US" && /female|samantha|aria|jenny/i.test(v.name));
- if(femaleVoice)msg.voice=femaleVoice;
- window.speechSynthesis.speak(msg);
+function renderIntroVideo(){
+ const content=document.getElementById("assistantContent");
+ content.innerHTML=`Meet Supriya through her video introduction.
+ <video class="intro-video" id="introVideo" controls playsinline preload="metadata">
+   <source src="Supriya%20Portfolio.mp4" type="video/mp4">
+   Your browser does not support HTML5 video.
+ </video>
+ <button class="mute-button" type="button" onclick="toggleVideoMute()">Mute / Unmute</button>
+ <p class="video-note">Press play to watch Supriya's introduction. Use the video controls to pause or adjust the volume.</p>`;
+}
+function openIntroVideo(){
+ const introTab=document.querySelector('.assistant-tabs button');
+ showTab('intro',introTab);
+ document.querySelector('.assistant').scrollIntoView({behavior:'smooth',block:'end'});
+}
+function toggleVideoMute(){
+ const video=document.getElementById('introVideo');
+ if(!video)return;
+ video.muted=!video.muted;
+ const button=document.querySelector('#assistantContent .mute-button');
+ if(button)button.textContent=video.muted?'Unmute video':'Mute video';
 }
 function showTab(tab,button){
- document.querySelectorAll(".assistant-tabs button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- const content=document.getElementById("assistantContent");
- if(tab==="intro")content.innerHTML='Meet Supriya through her voice introduction.<br><button onclick="speakIntro()">▶ Play Introduction</button>';
- if(tab==="talk")content.innerHTML='Hello! I can help you explore Supriya’s experience, skills, and education. Choose a topic:<br><button onclick="answerQuestion(1)">Technical skills</button> <button onclick="answerQuestion(2)">Work experience</button>';
- if(tab==="resume")content.innerHTML='Want to connect or request Supriya’s resume?<br><a href="mailto:supriyaparkala05@gmail.com?subject=Resume%20Request">Request resume by email ↗</a>';
+ document.querySelectorAll('.assistant-tabs button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ const content=document.getElementById('assistantContent');
+ if(tab==='intro')renderIntroVideo();
+ if(tab==='talk')content.innerHTML='Hello! I can help you explore Supriya’s experience, skills, and education. Choose a topic:<br><button onclick="answerQuestion(1)">Technical skills</button> <button onclick="answerQuestion(2)">Work experience</button>';
+ if(tab==='resume')content.innerHTML='Want to connect or request Supriya’s resume?<br><a href="mailto:supriyaparkala05@gmail.com?subject=Resume%20Request">Request resume by email ↗</a>';
 }
 function answerQuestion(n){
- const content=document.getElementById("assistantContent");
- if(n===1)content.textContent="Supriya works with Python, SQL, PySpark, BigQuery, Dataflow, Pub/Sub, Dataproc, AWS Glue, S3, Redshift, Airflow, and dbt.";
- if(n===2)content.textContent="Supriya has worked as a Data Engineer at Capgemini since March 2026 and previously at Equifax from January 2024 to March 2026.";
+ const content=document.getElementById('assistantContent');
+ if(n===1)content.textContent='Supriya works with Python, SQL, PySpark, BigQuery, Dataflow, Pub/Sub, Dataproc, AWS Glue, S3, Redshift, Airflow, and dbt.';
+ if(n===2)content.textContent='Supriya has worked as a Data Engineer at Capgemini since March 2026 and previously at Equifax from January 2024 to March 2026.';
 }
 function sendEmail(event){
  event.preventDefault();
- const name=document.getElementById("visitorName").value;
- const email=document.getElementById("visitorEmail").value;
- const message=document.getElementById("visitorMessage").value;
- const subject=encodeURIComponent("Portfolio inquiry from "+name);
- const body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\n\n"+message);
- window.location.href="mailto:supriyaparkala05@gmail.com?subject="+subject+"&body="+body;
+ const name=document.getElementById('visitorName').value;
+ const email=document.getElementById('visitorEmail').value;
+ const message=document.getElementById('visitorMessage').value;
+ const subject=encodeURIComponent('Portfolio inquiry from '+name);
+ const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);
+ window.location.href='mailto:supriyaparkala05@gmail.com?subject='+subject+'&body='+body;
 }
 </script>
 </body>
